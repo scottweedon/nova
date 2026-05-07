@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Assistant MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell container-fluid">
+    <div class="row min-vh-100">
+      <section class="col-lg-4 sidebar-panel">
+        <div class="panel-stack">
+          <div class="brand-card">
+            <p class="eyebrow">Self-hosted voice</p>
+            <h1>Realtime browser assistant</h1>
+            <p class="lede">Modular Docker services, WebSocket audio, streamed STT/TTS, tighter VAD turns, and an Ollama-ready LLM adapter.</p>
+          </div>
+
+          <div class="control-card">
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-dark control-btn" id="startBtn">Start</button>
+              <button class="btn btn-outline-dark control-btn" id="stopBtn">Stop</button>
+              <button class="btn btn-outline-secondary control-btn" id="clearBtn">Clear</button>
+            </div>
+            <div class="status-grid">
+              <div>
+                <span class="status-label">Socket</span>
+                <strong id="connectionStatus">Connecting</strong>
+              </div>
+              <div>
+                <span class="status-label">Session</span>
+                <strong id="sessionState">idle</strong>
+              </div>
+            </div>
+            <div class="llm-status-card">
+              <div class="d-flex align-items-center justify-content-between gap-3">
+                <div>
+                  <span class="status-label">LLM</span>
+                  <strong id="llmStatus">Checking</strong>
+                </div>
+                <span class="llm-badge" id="llmBadge">...</span>
+              </div>
+              <div class="llm-meta" id="llmMeta">Waiting for gateway status.</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>Errors</h2>
+            <div class="event-log error-log" id="errorLog"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-lg-8 transcript-panel">
+        <div class="transcript-shell">
+          <div class="panel-card grow">
+            <div class="panel-header">
+              <h2>Transcript history</h2>
+              <span class="pill">PCM16LE 16 kHz</span>
+            </div>
+            <div class="partial-strip">
+              <span class="status-label">Live partial</span>
+              <div class="partial-text" id="partialTranscript">Waiting for speech.</div>
+              <div class="partial-meta" id="partialTranscriptMeta">No active STT stream.</div>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+
+          <div class="row g-4 bottom-panels">
+            <div class="col-md-6">
+              <div class="panel-card assistant-card">
+                <div class="panel-header">
+                  <h2>Assistant text</h2>
+                </div>
+                <div class="assistant-text" id="assistantText">Waiting for audio.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h2>Event stream</h2>
+                </div>
+                <div class="event-log" id="eventLog"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
